@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package userservice;
+
+message GetCourseRequest {
+    string course_id = 1;
+    }
+message GetCourseResponse {
+    string course_id = 1;
+    title = 1;
+    description = 1;
+    }
+CourseService {
+    rpc GetCourse (GetCourseRequest) returns (GetCourseResponse);
+    }
