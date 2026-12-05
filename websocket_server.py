@@ -5,4 +5,13 @@ from websockets import ServerConnection
 async def echo(websocket: ServerConnection):
     async for message in websocket:
         print(f"Получено сообщение: {message}")
-        response = f"Сервер получил: {message}"(.venv) PS C:\Users\nusra\PycharmProjects\autotests-api> pip install websockets
+        response = f"Сервер получил: {message}"
+        await websocket.send(response)
+
+async def main():
+    server = websockets.serve(echo, "localhost", 8765)
+    print("Websocket сервер запущен на ws://localhost:8765")
+    await server.wait_closed()
+
+
+asyncio.run(main())
