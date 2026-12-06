@@ -9,7 +9,7 @@ async def echo(websocket: ServerConnection):
         await websocket.send(response)
 
 async def main():
-    server = websockets.serve(echo, "localhost", 8765)
+    server = await websockets.serve(echo, "localhost", 8765)
     print("Websocket сервер запущен на ws://localhost:8765")
     await server.wait_closed()
 
